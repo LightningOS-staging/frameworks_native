@@ -118,6 +118,9 @@ struct InputReaderConfiguration {
         // The axis remapping has changed.
         AXIS_REMAPPING = 1u << 17,
 
+        // Volume keys rotation option changed.
+        VOLUME_KEYS_ROTATION = 1u << 18,
+
         // The device state has changed.
         // Only device entering/exiting a slate state triggers this change. To check the state, read
         // the isSlateDeviceState field.
@@ -258,6 +261,10 @@ struct InputReaderConfiguration {
     // True if the device is currently in slate device state.
     bool isSlateDeviceState;
 
+    // Remap volume keys according to display rotation
+    // 0 - disabled, 1 - phone or hybrid rotation mode, 2 - tablet rotation mode
+    int volumeKeysRotationMode;
+
     InputReaderConfiguration()
           : virtualKeyQuietTime(0),
             defaultPointerDisplayId(ui::LogicalDisplayId::DEFAULT),
@@ -284,7 +291,8 @@ struct InputReaderConfiguration {
             stylusPointerIconEnabled(false),
             mouseReverseVerticalScrollingEnabled(false),
             mouseSwapPrimaryButtonEnabled(false),
-            isSlateDeviceState(false) {}
+            isSlateDeviceState(false),
+            volumeKeysRotationMode(0) {}
 
     std::optional<DisplayViewport> getDisplayViewportByType(ViewportType type) const;
     std::optional<DisplayViewport> getDisplayViewportByUniqueId(const std::string& uniqueDisplayId)
