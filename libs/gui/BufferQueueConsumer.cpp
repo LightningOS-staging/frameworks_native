@@ -415,7 +415,6 @@ status_t BufferQueueConsumer::attachBuffer(int* outSlot,
         return BAD_VALUE;
     }
 
-    sp<IProducerListener> listener;
     {
         std::lock_guard<std::mutex> lock(mCore->mMutex);
 
@@ -461,10 +460,6 @@ status_t BufferQueueConsumer::attachBuffer(int* outSlot,
             return NO_MEMORY;
         }
 
-        if (mCore->mBufferAttachedCbEnabled) {
-            listener = mCore->mConnectedProducerListener;
-        }
-
         mCore->mActiveBuffers.insert(found);
         *outSlot = found;
         ATRACE_BUFFER_INDEX(*outSlot);
@@ -494,10 +489,6 @@ status_t BufferQueueConsumer::attachBuffer(int* outSlot,
         mSlots[*outSlot].mAcquireCalled = false;
 
         VALIDATE_CONSISTENCY();
-    }
-
-    if (listener != nullptr) {
-        listener->onBufferAttached();
     }
 
     return NO_ERROR;

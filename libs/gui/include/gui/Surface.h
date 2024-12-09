@@ -82,8 +82,6 @@ public:
     virtual void onBuffersDiscarded(const std::vector<sp<GraphicBuffer>>& buffers,
                                     const std::vector<uint64_t>& bufferIds) = 0;
     virtual void onBufferDetached(uint64_t bufferId) = 0;
-    virtual void onBufferAttached() {}
-    virtual bool needsAttachNotify() { return false; }
 
     // Called if this Surface is connected to a remote implementation and it
     // dies or becomes unavailable.
@@ -645,9 +643,6 @@ protected:
 
         void setOnAcquiredCallback(ANativeWindow_OnAcquiredCallback onAcquiredCallback, void* data);
 
-        virtual void onBufferAttached() override { mSurfaceListener->onBufferAttached(); }
-
-        virtual bool needsAttachNotify() override { return mSurfaceListener->needsAttachNotify(); }
 
     private:
         wp<Surface> mParent;
