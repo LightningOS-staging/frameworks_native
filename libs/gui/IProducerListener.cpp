@@ -242,8 +242,4 @@ bool BnProducerListener::needsReleaseNotify() {
 void BnProducerListener::onBuffersDiscarded(const std::vector<int32_t>& /*discardedSlots*/,
                                             const std::vector<uint64_t>& /*discardedBufferIds*/) {}
 
-bool BnProducerListener::needsAttachNotify() {
-    return true;
-}
-
 } // namespace android

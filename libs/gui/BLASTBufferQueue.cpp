@@ -1508,13 +1508,6 @@ public:
                 });
     }
 
-    void onBufferDetached(int slot, uint64_t bufferId) override {
-        AsyncProducerListenerWorker::getInstance().post(
-                [listener = mListener, slot = slot, bufferId = bufferId]() {
-                    listener->onBufferDetached(slot, bufferId);
-                });
-    }
-
     void onBufferAcquired(uint64_t bufferId, uint64_t frameNumber) override {
         AsyncProducerListenerWorker::getInstance().post(
                 [listener = mListener, bufferId = bufferId, frameNumber = frameNumber]() {
@@ -1528,11 +1521,6 @@ public:
                     listener->onBufferDropped(bufferId, frameNumber);
                 });
     };
-
-    void onBufferAttached() override {
-        AsyncProducerListenerWorker::getInstance().post(
-                [listener = mListener]() { listener->onBufferAttached(); });
-    }
 };
 
 // BufferReleaseReader is used to do blocking but interruptible reads from the buffer
