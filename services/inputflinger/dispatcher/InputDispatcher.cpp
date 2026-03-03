@@ -747,6 +747,10 @@ std::vector<TouchedWindow> getHoveringWindowsLocked(const TouchState* oldState,
                                       << entry.getDescription();
                     }
                     touchedWindow.dispatchMode = InputTarget::DispatchMode::AS_IS;
+                } else if (entry.isSynthesized()) {
+                    // Synthetic or injected events may produce an inconsistent hover stream
+                    // Downgrade to a warning rather than crashing the system.
+                    severity = android::base::LogSeverity::WARNING;
                 }
                 const auto [x, y] = resolveTouchedPosition(entry);
                 touchedWindow.addHoveringPointer(entry.deviceId, pointer, x, y);
