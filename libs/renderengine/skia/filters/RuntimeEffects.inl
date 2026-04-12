@@ -30,6 +30,9 @@ Y(BT2020_HLG__UNKNOWN__false__UNKNOWN__Shader,              19)
 Y(BT2020_ITU_PQ__DISPLAY_P3__false__0x90a0000__Shader,      20)
 X(GlassBlurFilter_FinalUpSampleEffect,                      20)
 X(GlassBlurFilter_UpSampleEffect,                           21)
+X(KawaseDarkmoon_QuarterResDownSampleBlurEffect,            22)
+X(KawaseDarkmoon_HalfResDownSampleBlurEffect,               23)
+X(KawaseDarkmoon_UpSampleBlurEffect,                        24)
 
  // IMPORTANT: Do not change the order of existing effects in this list.
  //
