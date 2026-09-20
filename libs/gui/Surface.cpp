@@ -2614,7 +2614,6 @@ int Surface::disconnect(int api, IGraphicBufferProducer::DisconnectMode mode) {
     mEnableFrameTimestamps = false;
     mMaxBufferCount = NUM_BUFFER_SLOTS;
     mLastReplacedFrameId = {};
-    mGenerationNumber = 0;
     mAutoGenerationUpdate = true;
     mAllowBufferDropping = false;
 
